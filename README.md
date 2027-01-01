@@ -29,13 +29,13 @@
 
 | Release | Version | Size | Android | File / Link |
 | --- | --- | --- | --- | --- |
-| **Phase 1 Production Preview** | `v2.1.2` (`versionCode 33`) | `13 MB` | Android 8.0+ (API 26–37) | [**Download APK**](https://github.com/OmRaj6666/Xuv-500-Sense-App-/releases/latest/download/Xuv500Sense-debug.apk) |
+| **Phase 1 Production Release (Signed)** | `v2.1.2` (`versionCode 33`) | `2.8 MB` | Android 8.0+ (API 26–37) | [**Download APK (`Xuv500Sense.apk`)**](https://github.com/OmRaj6666/Xuv-500-Sense-App-/releases/latest/download/Xuv500Sense.apk) |
 
-- **Local build path:** `app/build/outputs/apk/debug/Xuv500Sense-debug.apk`
-- **SHA-256 (`v2.1.2`):** `68b1641b109959da6be08ef96c122b64edbf4d6e183b9f7a3ea13936091a94db`
+- **SHA-256 (`Xuv500Sense.apk`, v2.1.2):** `fdcd457ff4170d56ed3dea077460bab28f19898c8380516d8cca6eb720f6fa65` ([verify file](https://github.com/OmRaj6666/Xuv-500-Sense-App-/releases/latest/download/Xuv500Sense.apk.sha256))
+- **Signed with:** RSA-4096 release key (built, linted, verified, and published by GitHub Actions)
 - **Releases page:** [github.com/OmRaj6666/Xuv-500-Sense-App-/releases](https://github.com/OmRaj6666/Xuv-500-Sense-App-/releases)
 
-> **Install note:** Enable *Install unknown apps* for your file manager/browser on Android, install `Xuv500Sense-debug.apk`, then grant **Nearby devices** (and optional **Notification Access** for live Spotify / YouTube Music sync).
+> **Install note:** Enable *Install unknown apps* for your file manager/browser on Android, install `Xuv500Sense.apk`, then grant **Nearby devices** (and optional **Notification Access** for live Spotify / YouTube Music sync). If upgrading from an older debug-signed APK, uninstall once first (use **Settings → Back up and restore** to save your garage data).
 
 ---
 
