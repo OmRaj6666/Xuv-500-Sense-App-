@@ -1,0 +1,67 @@
+name: Release
+
+# Runs when a version tag such as v1.0.0 is pushed. Builds, tests and signs the app and
+# puts it on the Releases page. It stops when the signing key is missing or the tag does
+# not match the app's version, so a build signed for testing can never be published.
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the tag and the signing key
+        env:
+          KEYSTORE: ${{ secrets.XUV_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.XUV_KEYSTORE_PASSWORD }}
+          ALIAS: ${{ secrets.XUV_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.XUV_KEY_PASSWORD }}
+        run: |
+          for name in KEYSTORE STORE_PASSWORD ALIAS KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then echo "::error::A signing secret is missing ($name). See docs/releasing.md."; exit 1; fi
+          done
+          version=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then echo "::error::The tag is $GITHUB_REF_NAME but the app says $version."; exit 1; fi
+          printf '%s' "$KEYSTORE" | base64 --decode > "$RUNNER_TEMP/xuv.jks"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+          log-accepted-android-sdk-licenses: false
+      - name: Install Android SDK packages
+        run: sdkmanager 'platforms;android-37.0' 'build-tools;36.0.0' 'platform-tools'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Test and build
+        env:
+          XUV_KEYSTORE: ${{ runner.temp }}/xuv.jks
+          XUV_KEYSTORE_PASSWORD: ${{ secrets.XUV_KEYSTORE_PASSWORD }}
+          XUV_KEY_ALIAS: ${{ secrets.XUV_KEY_ALIAS }}
+          XUV_KEY_PASSWORD: ${{ secrets.XUV_KEY_PASSWORD }}
+        run: bash ./gradlew --no-daemon :core:test :car3d:testDebugUnitTest :app:lintRelease :app:assembleRelease
+      - name: Check the signature
+        run: |
+          # The name stays the same in every release, so the download link never changes.
+          cp app/build/outputs/apk/release/*-release.apk Xuv500Sense.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs Xuv500Sense.apk | tee signer.txt
+          if grep -q 'CN=Android Debug' signer.txt; then echo '::error::Signed with the test key.'; exit 1; fi
+          sha256sum Xuv500Sense.apk > Xuv500Sense.apk.sha256
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" Xuv500Sense.apk Xuv500Sense.apk.sha256 --verify-tag --title "Xuv 500 Sense ${GITHUB_REF_NAME#v}" --generate-notes
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/xuv.jks"

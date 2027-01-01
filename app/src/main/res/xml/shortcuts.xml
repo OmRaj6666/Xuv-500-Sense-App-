@@ -1,0 +1,14 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="sos" android:enabled="true" android:icon="@drawable/ic_go_sos" android:shortcutShortLabel="@string/go_sos">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="org.opensense.app" android:targetClass="org.opensense.app.MainActivity"><extra android:name="route" android:value="sos" /></intent>
+    </shortcut>
+    <shortcut android:shortcutId="drive" android:enabled="true" android:icon="@drawable/ic_go_drive" android:shortcutShortLabel="@string/go_drive">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="org.opensense.app" android:targetClass="org.opensense.app.MainActivity"><extra android:name="route" android:value="drive" /></intent>
+    </shortcut>
+    <shortcut android:shortcutId="fuel" android:enabled="true" android:icon="@drawable/ic_go_fuel" android:shortcutShortLabel="@string/go_fuel">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="org.opensense.app" android:targetClass="org.opensense.app.MainActivity"><extra android:name="route" android:value="fueladd" /></intent>
+    </shortcut>
+    <shortcut android:shortcutId="find" android:enabled="true" android:icon="@drawable/ic_go_find" android:shortcutShortLabel="@string/go_find">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="org.opensense.app" android:targetClass="org.opensense.app.MainActivity"><extra android:name="route" android:value="find" /></intent>
+    </shortcut>
+</shortcuts>

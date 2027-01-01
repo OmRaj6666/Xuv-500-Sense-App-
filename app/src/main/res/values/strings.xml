@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Xuv 500 Sense</string>
+    <string name="music_bridge_label">Xuv 500 Sense Music Bridge</string>
+    <string name="km_left">km left</string>
+    <string name="widget_note">Range, warnings and how fresh they are</string>
+    <string name="tile_trip">Record trip</string>
+    <string name="tile_sos">Car SOS</string>
+    <string name="go_drive">Drive view</string>
+    <string name="go_fuel">Add fill-up</string>
+    <string name="go_find">Find my car</string>
+    <string name="go_sos">SOS</string>
+</resources>
