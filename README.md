@@ -43,9 +43,9 @@
 
 <div align="center">
 
-<img src="docs/media/xuv500-sense-demo.gif" width="320" alt="Xuv 500 Sense v2.1.1 animated walkthrough">
+<img src="docs/media/xuv500-sense-demo.gif" width="320" alt="Xuv 500 Sense v2.1.2 live 3D walkthrough">
 
-**Full walkthrough video:** [Watch / Download MP4 (`docs/media/xuv500-sense-demo.mp4`, 741 KB)](docs/media/xuv500-sense-demo.mp4)
+**Full walkthrough video:** [Watch / Download MP4 (`docs/media/xuv500-sense-demo.mp4`, 465 KB)](docs/media/xuv500-sense-demo.mp4)
 
 </div>
 
@@ -53,19 +53,19 @@
 
 ## Screenshots
 
-Captured from **Xuv 500 Sense v2.1.1** (`live-3d.png` rendered on Android GPU hardware; UI screens captured by automated `FitTest` at phone resolution `392×800 dp` in dark mode).
+All screenshots below were captured from **Xuv 500 Sense v2.1.2** on the **Android Emulator GPU (OpenGL ES 3.0)** so the live 3D XUV500, solid steel roof, curved HSRP plates, translucent cabin seats, and 3D Sony/JBL/tweeter drivers appear exactly as on a phone. Screens showing range, economy, tyres, plate, and paint use sample saved data (`Pearl White`, `W8`, `MH 02 AB 5005`) with no car connected.
 
-| Live 3D XUV500 | Car | Climate | Media (3D Audio) |
+| Welcome (Volcano Black 3D) | Car (Dark Mode) | Car (Light Showroom) | Climate (3D Cabin) |
 | :---: | :---: | :---: | :---: |
-| ![Live 3D Type 1 XUV500](docs/screenshots/v2.1.1/live-3d.png) | ![Car Dashboard](docs/screenshots/v2.1.1/car.png) | ![Climate Control](docs/screenshots/v2.1.1/climate.png) | ![Media with 3D Sony/JBL/Tweeters](docs/screenshots/v2.1.1/media.png) |
+| ![Welcome 3D XUV500](docs/screenshots/v2.1.2/welcome.png) | ![Car Dashboard Dark](docs/screenshots/v2.1.2/car.png) | ![Car Dashboard Light](docs/screenshots/v2.1.2/car-light.png) | ![Climate Control 3D Cabin](docs/screenshots/v2.1.2/climate.png) |
 
-| Drive | Tyres (TPMS) | Lights & Wipers | Garage |
+| Media (3D Sony/JBL/Tweeters) | Tyres (TPMS) | Lights & Wipers | Trips |
 | :---: | :---: | :---: | :---: |
-| ![Drive Mode](docs/screenshots/v2.1.1/drive.png) | ![Tyres TPMS](docs/screenshots/v2.1.1/tyres.png) | ![Lights and Wipers](docs/screenshots/v2.1.1/lights.png) | ![Garage](docs/screenshots/v2.1.1/garage.png) |
+| ![Media with 3D Sony/JBL/Tweeters](docs/screenshots/v2.1.2/media.png) | ![Tyres TPMS 3D](docs/screenshots/v2.1.2/tyres.png) | ![Lights and Wipers Top-Down 3D](docs/screenshots/v2.1.2/lights.png) | ![Trips 3D Side Profile](docs/screenshots/v2.1.2/trips.png) |
 
-| Owner & HSRP Plate | Settings | SOS | Welcome |
+| Garage (Rear 3/4 3D) | Owner & HSRP Plate | SOS Safety | Settings |
 | :---: | :---: | :---: | :---: |
-| ![Owner Details](docs/screenshots/v2.1.1/owner.png) | ![Settings](docs/screenshots/v2.1.1/settings.png) | ![SOS Safety](docs/screenshots/v2.1.1/sos.png) | ![Welcome](docs/screenshots/v2.1.1/welcome.png) |
+| ![Garage Rear 3D](docs/screenshots/v2.1.2/garage.png) | ![Owner Details 3D](docs/screenshots/v2.1.2/owner.png) | ![SOS Safety Front 3D](docs/screenshots/v2.1.2/sos.png) | ![Settings](docs/screenshots/v2.1.2/settings.png) |
 
 ---
 
