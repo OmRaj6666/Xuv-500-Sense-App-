@@ -61,7 +61,12 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" Xuv500Sense.apk Xuv500Sense.apk.sha256 --verify-tag --title "Xuv 500 Sense ${GITHUB_REF_NAME#v}" --generate-notes
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" Xuv500Sense.apk Xuv500Sense.apk.sha256 --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" Xuv500Sense.apk Xuv500Sense.apk.sha256 --verify-tag --title "Xuv 500 Sense ${GITHUB_REF_NAME#v}" --generate-notes
+          fi
       - name: Remove the key
         if: always()
         run: rm -f "$RUNNER_TEMP/xuv.jks"
